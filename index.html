@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeRent - Find Your Perfect Rental</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!-- Language Switcher -->
+        <div class="language-switcher">
+            <button id="languageBtn" class="language-btn" onclick="toggleLanguageMenu()">
+                <i class="fas fa-globe"></i>
+                <span id="currentLang">EN</span>
+            </button>
+            <div id="languageMenu" class="language-menu">
+                <div class="language-option" onclick="changeLanguage('en')">English</div>
+                <div class="language-option" onclick="changeLanguage('hi')">हिंदी</div>
+                <div class="language-option" onclick="changeLanguage('es')">Español</div>
+                <div class="language-option" onclick="changeLanguage('fr')">Français</div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><i class="fas fa-home"></i> <span data-translate="app_name">HomeRent</span></h1>
+            </div>
+            <div class="nav-links">
+                <div id="loginSection" class="login-section">
+                    <button class="nav-btn login-btn" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> <span data-translate="login">Login</span>
+                    </button>
+                </div>
+                <div id="userSection" class="user-section" style="display: none;">
+                    <span class="user-welcome"><span data-translate="welcome">Welcome</span>, <span id="userName"></span>!</span>
+                    <button class="nav-btn" onclick="showSection('search')" data-translate="find_homes">Find Homes</button>
+                    <button class="nav-btn" onclick="showSection('add-listing')" data-translate="list_property">List Property</button>
+                    <button class="nav-btn" onclick="showSection('about')" data-translate="about">About</button>
+                    <button class="nav-btn download-btn" onclick="downloadApp()">
+                        <i class="fas fa-download"></i> <span data-translate="download_app">Download App</span>
+                    </button>
+                    <button class="nav-btn logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> <span data-translate="logout">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Login Required Message -->
+        <section id="login-required" class="section active">
+            <div class="login-required-container">
+                <i class="fas fa-lock" style="font-size: 4rem; color: #667eea; margin-bottom: 2rem;"></i>
+                <h2 data-translate="login_required_title">Login Required</h2>
+                <p data-translate="login_required_message">Please login to access HomeRent features and search for properties.</p>
+                <button class="login-required-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> <span data-translate="login_now">Login Now</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section">
+            <div class="hero">
+                <h2 data-translate="hero_title">Find Your Perfect Rental Home</h2>
+                <p data-translate="hero_subtitle">Discover amazing rental properties in your desired city</p>
+            </div>
+
+            <div class="search-form">
+                <div class="form-row">
+                    <div class="city-search-container">
+                        <input type="text" id="citySearch" placeholder="Enter city name" class="search-input" autocomplete="off">
+                        <div id="citySuggestions" class="city-suggestions">
+                            <div class="suggestion-item" data-city="Agra">Agra</div>
+                            <div class="suggestion-item" data-city="Ahmedabad">Ahmedabad</div>
+                            <div class="suggestion-item" data-city="Ajmer">Ajmer</div>
+                            <div class="suggestion-item" data-city="Akola">Akola</div>
+                            <div class="suggestion-item" data-city="Aligarh">Aligarh</div>
+                            <div class="suggestion-item" data-city="Allahabad">Allahabad</div>
+                            <div class="suggestion-item" data-city="Ambattur">Ambattur</div>
+                            <div class="suggestion-item" data-city="Amravati">Amravati</div>
+                            <div class="suggestion-item" data-city="Amritsar">Amritsar</div>
+                            <div class="suggestion-item" data-city="Asansol">Asansol</div>
+                            <div class="suggestion-item" data-city="Aurangabad">Aurangabad</div>
+                            <div class="suggestion-item" data-city="Bangalore">Bangalore</div>
+                            <div class="suggestion-item" data-city="Bareilly">Bareilly</div>
+                            <div class="suggestion-item" data-city="Belgaum">Belgaum</div>
+                            <div class="suggestion-item" data-city="Bhavnagar">Bhavnagar</div>
+                            <div class="suggestion-item" data-city="Bhilai Nagar">Bhilai Nagar</div>
+                            <div class="suggestion-item" data-city="Bhiwandi">Bhiwandi</div>
+                            <div class="suggestion-item" data-city="Bhopal">Bhopal</div>
+                            <div class="suggestion-item" data-city="Bhubaneswar">Bhubaneswar</div>
+                            <div class="suggestion-item" data-city="Bikaner">Bikaner</div>
+                            <div class="suggestion-item" data-city="Chandigarh">Chandigarh</div>
+                            <div class="suggestion-item" data-city="Chennai">Chennai</div>
+                            <div class="suggestion-item" data-city="Coimbatore">Coimbatore</div>
+                            <div class="suggestion-item" data-city="Cuttack">Cuttack</div>
+                            <div class="suggestion-item" data-city="Dehradun">Dehradun</div>
+                            <div class="suggestion-item" data-city="Delhi">Delhi</div>
+                            <div class="suggestion-item" data-city="Dhanbad">Dhanbad</div>
+                            <div class="suggestion-item" data-city="Durgapur">Durgapur</div>
+                            <div class="suggestion-item" data-city="Erode">Erode</div>
+                            <div class="suggestion-item" data-city="Faridabad">Faridabad</div>
+                            <div class="suggestion-item" data-city="Firozabad">Firozabad</div>
+                            <div class="suggestion-item" data-city="Gaya">Gaya</div>
+                            <div class="suggestion-item" data-city="Ghaziabad">Ghaziabad</div>
+                            <div class="suggestion-item" data-city="Gorakhpur">Gorakhpur</div>
+                            <div class="suggestion-item" data-city="Gulbarga">Gulbarga</div>
+                            <div class="suggestion-item" data-city="Guntur">Guntur</div>
+                            <div class="suggestion-item" data-city="Gurgaon">Gurgaon</div>
+                            <div class="suggestion-item" data-city="Guwahati">Guwahati</div>
+                            <div class="suggestion-item" data-city="Gwalior">Gwalior</div>
+                            <div class="suggestion-item" data-city="Howrah">Howrah</div>
+                            <div class="suggestion-item" data-city="Hubli-Dharwad">Hubli-Dharwad</div>
+                            <div class="suggestion-item" data-city="Hyderabad">Hyderabad</div>
+                            <div class="suggestion-item" data-city="Indore">Indore</div>
+                            <div class="suggestion-item" data-city="Jabalpur">Jabalpur</div>
+                            <div class="suggestion-item" data-city="Jaipur">Jaipur</div>
+                            <div class="suggestion-item" data-city="Jalgaon">Jalgaon</div>
+                            <div class="suggestion-item" data-city="Jalandhar">Jalandhar</div>
+                            <div class="suggestion-item" data-city="Jammu">Jammu</div>
+                            <div class="suggestion-item" data-city="Jamnagar">Jamnagar</div>
+                            <div class="suggestion-item" data-city="Jamshedpur">Jamshedpur</div>
+                            <div class="suggestion-item" data-city="Jhansi">Jhansi</div>
+                            <div class="suggestion-item" data-city="Jodhpur">Jodhpur</div>
+                            <div class="suggestion-item" data-city="Kalyan-Dombivali">Kalyan-Dombivali</div>
+                            <div class="suggestion-item" data-city="Kanpur">Kanpur</div>
+                            <div class="suggestion-item" data-city="Kochi">Kochi</div>
+                            <div class="suggestion-item" data-city="Kolhapur">Kolhapur</div>
+                            <div class="suggestion-item" data-city="Kolkata">Kolkata</div>
+                            <div class="suggestion-item" data-city="Kota">Kota</div>
+                            <div class="suggestion-item" data-city="Loni">Loni</div>
+                            <div class="suggestion-item" data-city="Lucknow">Lucknow</div>
+                            <div class="suggestion-item" data-city="Ludhiana">Ludhiana</div>
+                            <div class="suggestion-item" data-city="Madurai">Madurai</div>
+                            <div class="suggestion-item" data-city="Maheshtala">Maheshtala</div>
+                            <div class="suggestion-item" data-city="Malegaon">Malegaon</div>
+                            <div class="suggestion-item" data-city="Mangalore">Mangalore</div>
+                            <div class="suggestion-item" data-city="Meerut">Meerut</div>
+                            <div class="suggestion-item" data-city="Mira-Bhayandar">Mira-Bhayandar</div>
+                            <div class="suggestion-item" data-city="Mumbai">Mumbai</div>
+                            <div class="suggestion-item" data-city="Mysore">Mysore</div>
+                            <div class="suggestion-item" data-city="Nagpur">Nagpur</div>
+                            <div class="suggestion-item" data-city="Nanded">Nanded</div>
+                            <div class="suggestion-item" data-city="Nashik">Nashik</div>
+                            <div class="suggestion-item" data-city="Navi Mumbai">Navi Mumbai</div>
+                            <div class="suggestion-item" data-city="Nellore">Nellore</div>
+                            <div class="suggestion-item" data-city="Noida">Noida</div>
+                            <div class="suggestion-item" data-city="Patna">Patna</div>
+                            <div class="suggestion-item" data-city="Pimpri-Chinchwad">Pimpri-Chinchwad</div>
+                            <div class="suggestion-item" data-city="Pune">Pune</div>
+                            <div class="suggestion-item" data-city="Raipur">Raipur</div>
+                            <div class="suggestion-item" data-city="Rajkot">Rajkot</div>
+                            <div class="suggestion-item" data-city="Ranchi">Ranchi</div>
+                            <div class="suggestion-item" data-city="Rourkela">Rourkela</div>
+                            <div class="suggestion-item" data-city="Saharanpur">Saharanpur</div>
+                            <div class="suggestion-item" data-city="Salem">Salem</div>
+                            <div class="suggestion-item" data-city="Sangli-Miraj & Kupwad">Sangli-Miraj & Kupwad</div>
+                            <div class="suggestion-item" data-city="Siliguri">Siliguri</div>
+                            <div class="suggestion-item" data-city="Solapur">Solapur</div>
+                            <div class="suggestion-item" data-city="Srinagar">Srinagar</div>
+                            <div class="suggestion-item" data-city="Surat">Surat</div>
+                            <div class="suggestion-item" data-city="Thane">Thane</div>
+                            <div class="suggestion-item" data-city="Thiruvananthapuram">Thiruvananthapuram</div>
+                            <div class="suggestion-item" data-city="Tiruchirappalli">Tiruchirappalli</div>
+                            <div class="suggestion-item" data-city="Tirunelveli">Tirunelveli</div>
+                            <div class="suggestion-item" data-city="Tiruppur">Tiruppur</div>
+                            <div class="suggestion-item" data-city="Udaipur">Udaipur</div>
+                            <div class="suggestion-item" data-city="Ujjain">Ujjain</div>
+                            <div class="suggestion-item" data-city="Ulhasnagar">Ulhasnagar</div>
+                            <div class="suggestion-item" data-city="Vadodara">Vadodara</div>
+                            <div class="suggestion-item" data-city="Varanasi">Varanasi</div>
+                            <div class="suggestion-item" data-city="Vasai-Virar">Vasai-Virar</div>
+                            <div class="suggestion-item" data-city="Vijayawada">Vijayawada</div>
+                            <div class="suggestion-item" data-city="Visakhapatnam">Visakhapatnam</div>
+                            <div class="suggestion-item" data-city="Warangal">Warangal</div>
+                        </div>
+                    </div>
+                    <select id="propertyType" class="search-select">
+                        <option value="">Property Type</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="house">House</option>
+                        <option value="condo">Condo</option>
+                        <option value="studio">Studio</option>
+                        <option value="hostel">Hostel</option>
+                        <option value="pg">PG (Paying Guest)</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Filters</h3>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Price Range</label>
+                            <select id="priceRange" class="filter-select">
+                                <option value="">Any Price</option>
+                                <option value="low">Low (₹0 - ₹15,000)</option>
+                                <option value="medium">Medium (₹15,001 - ₹30,000)</option>
+                                <option value="high">High (₹30,001 - ₹50,000)</option>
+                                <option value="luxury">Luxury (₹50,000+)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Bedrooms</label>
+                            <select id="bedroomFilter" class="filter-select">
+                                <option value="">Any Bedrooms</option>
+                                <option value="0">Studio (0 bed)</option>
+                                <option value="1">1 Bedroom</option>
+                                <option value="2">2 Bedrooms</option>
+                                <option value="3">3 Bedrooms</option>
+                                <option value="4+">4+ Bedrooms</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Bathrooms</label>
+                            <select id="bathroomFilter" class="filter-select">
+                                <option value="">Any Bathrooms</option>
+                                <option value="1">1+ Bathroom</option>
+                                <option value="2">2+ Bathrooms</option>
+                                <option value="3">3+ Bathrooms</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Gender (Hostels/PG)</label>
+                            <select id="genderFilter" class="filter-select">
+                                <option value="">Any Gender</option>
+                                <option value="boys">Boys Only</option>
+                                <option value="girls">Girls Only</option>
+                                <option value="mixed">Mixed/Co-ed</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Sort By</label>
+                            <select id="sortBy" class="filter-select">
+                                <option value="">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="bedrooms">Most Bedrooms</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button onclick="searchHomes()" class="search-btn">
+                            <i class="fas fa-search"></i> Search & Filter
+                        </button>
+                        <button onclick="clearFilters()" class="clear-btn">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="searchResults" class="results-grid"></div>
+        </section>
+
+        <!-- Add Listing Section -->
+        <section id="add-listing" class="section">
+            <div class="form-container">
+                <h2>List Your Rental Property</h2>
+                <form id="listingForm" class="listing-form">
+                    <div class="form-group">
+                        <label for="propertyTitle">Property Title</label>
+                        <input type="text" id="propertyTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propertyCity">City</label>
+                        <input type="text" id="propertyCity" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propertyTypeAdd">Property Type</label>
+                            <select id="propertyTypeAdd" required onchange="toggleBathroomField()">
+                                <option value="">Select Type</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="house">House</option>
+                                <option value="condo">Condo</option>
+                                <option value="studio">Studio</option>
+                                <option value="hostel">Hostel</option>
+                                <option value="pg">PG (Paying Guest)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="propertyRent">Monthly Rent (₹)</label>
+                            <input type="number" id="propertyRent" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propertyBedrooms">Bedrooms</label>
+                            <input type="number" id="propertyBedrooms" min="0" required>
+                        </div>
+
+                        <div class="form-group" id="bathroomGroup">
+                            <label for="propertyBathrooms">Bathrooms</label>
+                            <input type="number" id="propertyBathrooms" min="0" step="0.5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propertyAddress">Address</label>
+                        <textarea id="propertyAddress" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propertyDescription">Description</label>
+                        <textarea id="propertyDescription" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propertyImages">Property Images</label>
+                        <input type="file" id="propertyImages" multiple accept="image/*" class="file-input">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genderPreference">Gender Preference (for Hostels/PG)</label>
+                        <select id="genderPreference">
+                            <option value="">Not Applicable</option>
+                            <option value="boys">Boys Only</option>
+                            <option value="girls">Girls Only</option>
+                            <option value="mixed">Mixed/Co-ed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactInfo">Contact Information</label>
+                        <input type="text" id="contactInfo" placeholder="Phone or Email" required>
+                    </div>
+
+                    <div class="payment-section">
+                        <div class="payment-info">
+                            <h3>Payment Required</h3>
+                            <p>Listing Fee: ₹50</p>
+                            <p>Pay securely with Google Pay to list your property</p>
+                        </div>
+
+                        <div id="google-pay-button" class="google-pay-button"></div>
+
+                        <button type="submit" class="submit-btn" id="submitListingBtn" disabled>
+                            <i class="fas fa-plus"></i> Add Listing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-container">
+                <h2>About HomeRent</h2>
+                <p>HomeRent is your trusted platform for finding and listing rental properties. Whether you're looking for your next home or wanting to rent out your property, we make the process simple and efficient.</p>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <h3>Easy Search</h3>
+                        <p>Find properties by city, type, and budget with our intuitive search system.</p>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fas fa-home"></i>
+                        <h3>List Properties</h3>
+                        <p>Property owners can easily list their rentals with detailed descriptions.</p>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safe & Secure</h3>
+                        <p>All listings are verified to ensure a safe rental experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2 data-translate="choose_login_method">Choose Login Method</h2>
+            <div class="login-providers">
+                <button class="login-provider-btn google-btn" onclick="loginWithProvider('google')">
+                    <i class="fab fa-google"></i>
+                    <span data-translate="login_with_google">Login with Google</span>
+                </button>
+                <button class="login-provider-btn facebook-btn" onclick="loginWithProvider('facebook')">
+                    <i class="fab fa-facebook-f"></i>
+                    <span data-translate="login_with_facebook">Login with Facebook</span>
+                </button>
+                <button class="login-provider-btn github-btn" onclick="loginWithProvider('github')">
+                    <i class="fab fa-github"></i>
+                    <span data-translate="login_with_github">Login with GitHub</span>
+                </button>
+                <button class="login-provider-btn replit-btn" onclick="loginWithProvider('replit')">
+                    <i class="fas fa-code"></i>
+                    <span data-translate="login_with_replit">Login with Replit</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Payment Confirmation</h2>
+            <div class="payment-details">
+                <p><strong>Listing Fee:</strong> ₹50</p>
+                <p><strong>Payment Method:</strong> Google Pay</p>
+                <div id="paymentResult"></div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Contact Modal -->
+        <div id="contactModal" class="contact-modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeContactModal()">&times;</span>
+                <h2>Contact Landlord</h2>
+                <p>To protect the landlord's privacy, please log in to request contact information.</p>
+                <button class="nav-btn login-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login to Contact
+                </button>
+            </div>
+        </div>
+
+    <footer>
+        <p>&copy; 2024 HomeRent. All rights reserved.</p>
+    </footer>
+
+    <!-- Google Pay API -->
+    <script async src="https://pay.google.com/gp/p/js/pay.js" onload="onGooglePayLoaded()"></script>
+    <script src="script.js"></script>
+
+    <script>
+        const downloadAppButton = `
+            <div style="text-align: center; padding: 1rem;">
+                <button onclick="downloadApp()" class="download-app-btn" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    <i class="fas fa-download"></i> Download Our App
+                </button>
+            </div>
+        `;
+    </script>
+</body>
+</html>
